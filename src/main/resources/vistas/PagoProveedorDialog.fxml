@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="400.0" prefWidth="440.0" stylesheets="@../estilos/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.samax2.controlador.PagoProveedorDialogControlador">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="40.0" styleClass="top-bar" BorderPane.alignment="CENTER">
+         <children>
+            <Label styleClass="top-bar-title" text="SAMAX" />
+            <Label fx:id="lblTituloDialogo" styleClass="top-bar-sub" text="  |  Anotar Pago Pendiente" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="10.0" style="-fx-padding: 14;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #EBF3FC; -fx-padding: 6 10; -fx-background-radius: 5;">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-text-fill: #002B66; -fx-font-size: 11px;" text="Proveedor:" />
+                  <Label fx:id="lblProveedor" style="-fx-font-weight: bold; -fx-text-fill: #112240; -fx-font-size: 12px;" text="--" />
+               </children>
+            </HBox>
+
+            <VBox spacing="3.0">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #333333;" text="Concepto / N° de Factura:" />
+                  <TextField fx:id="txtConcepto" prefHeight="28.0" promptText="Ej: Factura #458 - Lote de bebidas" />
+               </children>
+            </VBox>
+
+            <HBox spacing="10.0">
+               <children>
+                  <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #333333;" text="Monto ($):" />
+                        <TextField fx:id="txtMontoDolar" prefHeight="28.0" promptText="0.00" />
+                        <Label fx:id="lblMontoBs" style="-fx-font-size: 10px; -fx-text-fill: #2E7D32; -fx-font-weight: bold;" text="Equivalente: Bs. 0,00" />
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #333333;" text="Fecha Límite:" />
+                        <DatePicker fx:id="dpFechaLimite" maxWidth="1.7976931348623157E308" prefHeight="28.0" promptText="Seleccione fecha" />
+                     </children>
+                  </VBox>
+
+                  <VBox prefWidth="115.0" spacing="3.0">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #333333;" text="Estado:" />
+                        <ComboBox fx:id="cmbEstado" maxWidth="1.7976931348623157E308" prefHeight="28.0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <VBox spacing="3.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #333333;" text="Nota / Observaciones:" />
+                  <TextArea fx:id="txtNota" prefRowCount="4" promptText="Anote aquí cualquier detalle adicional (condiciones, número de transferencia, abonos, contacto, etc.)..." wrapText="true" VBox.vgrow="ALWAYS" />
+               </children>
+            </VBox>
+
+            <Label fx:id="lblMensaje" style="-fx-font-weight: bold; -fx-font-size: 11px;" textFill="#C62828" wrapText="true" />
+
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+               <children>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnCancelar" onAction="#cancelar" prefHeight="30.0" prefWidth="95.0" styleClass="btn-neutral" text="Cancelar" />
+                  <Button fx:id="btnGuardar" defaultButton="true" onAction="#guardar" prefHeight="30.0" prefWidth="130.0" styleClass="btn-primary" text="💾 Guardar Pago" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

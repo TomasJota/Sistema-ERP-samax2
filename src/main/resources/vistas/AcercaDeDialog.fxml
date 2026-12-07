@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="320.0" prefWidth="420.0" stylesheets="@../estilos/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.samax2.controlador.AcercaDeControlador">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="38.0" styleClass="top-bar" BorderPane.alignment="CENTER">
+         <children>
+            <Label styleClass="top-bar-title" text="SAMAX" />
+            <Label styleClass="top-bar-sub" text="  |  Acerca del Sistema" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-padding: 15;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label style="-fx-font-size: 26px;" text="ℹ️" />
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #002B66;" text="SAMAX ERP 2.0" />
+                        <Label style="-fx-font-size: 11px; -fx-text-fill: #555555; -fx-font-style: italic;" text="Producto de Trabajo Especial de Grado" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <Separator />
+
+            <VBox spacing="3.0">
+               <children>
+                  <Label style="-fx-font-size: 11px;" text="👤 Autor: Tomas Jota" />
+                  <Label style="-fx-font-size: 11px;" text="🎓 Tutora: Msc. Amnalys Acosta" />
+                  <Label style="-fx-font-size: 11px;" text="🏛️ Universidad: Instituto Universitario Politécnico Santiago Mariño" />
+               </children>
+            </VBox>
+
+            <Separator />
+
+            <VBox spacing="2.0">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-text-fill: #002B66; -fx-font-size: 11px;" text="Tecnologías y Arquitectura:" />
+                  <Label style="-fx-text-fill: #555555; -fx-font-size: 10px;" text="• Java 24 + JavaFX (Patrón MVC Moderno)" />
+                  <Label style="-fx-text-fill: #555555; -fx-font-size: 10px;" text="• JPA / Hibernate ORM 6.4 (Persistencia de Datos)" />
+                  <Label style="-fx-text-fill: #555555; -fx-font-size: 10px;" text="• SQLite Database (Motor Transaccional Local)" />
+                  <Label style="-fx-text-fill: #555555; -fx-font-size: 10px;" text="• Python Integration (pyBCV para Tasa Oficial Cambiaria)" />
+               </children>
+            </VBox>
+
+            <Label style="-fx-font-size: 10px; -fx-text-fill: #888888;" text="© 2026 - Santimax Market. Todos los derechos reservados." />
+
+            <HBox alignment="CENTER_RIGHT">
+               <children>
+                  <Button fx:id="btnOk" defaultButton="true" onAction="#cerrar" prefHeight="26.0" prefWidth="80.0" styleClass="btn-primary" text="OK" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

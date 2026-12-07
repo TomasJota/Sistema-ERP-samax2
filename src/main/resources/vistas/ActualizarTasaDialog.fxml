@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="190.0" prefWidth="360.0" stylesheets="@../estilos/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.samax2.controlador.ActualizarTasaControlador">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="38.0" styleClass="top-bar" BorderPane.alignment="CENTER">
+         <children>
+            <Label styleClass="top-bar-title" text="SAMAX" />
+            <Label styleClass="top-bar-sub" text="  |  Actualizar Tasa del Dólar" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox alignment="CENTER" spacing="10.0" style="-fx-padding: 15;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 11px;" text="Tasa Actual:" />
+                  <Label fx:id="lblTasaActual" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2E7D32;" text="Bs. 0,00" />
+               </children>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-font-size: 11px;" text="Nueva Tasa (Bs):" />
+                  <TextField fx:id="txtNuevaTasa" prefHeight="26.0" prefWidth="140.0" promptText="0.00" />
+               </children>
+            </HBox>
+
+            <Label fx:id="lblMensaje" style="-fx-font-weight: bold; -fx-font-size: 10px;" textFill="RED" />
+
+            <HBox alignment="CENTER_RIGHT" spacing="10.0">
+               <children>
+                  <Button fx:id="btnCancelar" onAction="#cancelar" prefHeight="26.0" prefWidth="90.0" styleClass="btn-neutral" text="Cancelar" />
+                  <Button fx:id="btnActualizar" onAction="#actualizar" prefHeight="26.0" prefWidth="110.0" styleClass="btn-warning" text="Actualizar" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

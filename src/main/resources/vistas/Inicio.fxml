@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="520.0" prefWidth="520.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.samax2.controlador.InicioControlador">
+   
+   <!-- BANNER SUPERIOR -->
+   <top>
+      <VBox alignment="CENTER" style="-fx-background-color: #002b66;" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fx:id="imgBanner" fitHeight="85.0" fitWidth="460.0" pickOnBounds="true" preserveRatio="true" smooth="true">
+               <image>
+                  <Image url="@../Imagenes/banner-removebg-preview.png" />
+               </image>
+            </ImageView>
+         </children>
+         <padding>
+            <Insets bottom="10.0" top="10.0" />
+         </padding>
+      </VBox>
+   </top>
+
+   <!-- CENTRO: FORMULARIO DE LOGIN -->
+   <center>
+      <VBox alignment="CENTER" maxWidth="380.0" spacing="12.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+            <Label text="INICIAR SESIÓN" textFill="#002b66">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+
+            <!-- CAMPO USUARIO -->
+            <VBox spacing="4.0">
+               <children>
+                  <Label text="Usuario:" textFill="#333333">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtUsuario" prefHeight="35.0" promptText="Ingrese su usuario" style="-fx-font-size: 12px;" />
+               </children>
+            </VBox>
+
+            <!-- CAMPO CONTRASEÑA -->
+            <VBox spacing="4.0">
+               <children>
+                  <Label text="Contraseña:" textFill="#333333">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <PasswordField fx:id="txtClave" prefHeight="35.0" promptText="Ingrese su contraseña" style="-fx-font-size: 12px;" />
+                  <TextField fx:id="txtClaveTexto" managed="false" prefHeight="35.0" promptText="Ingrese su contraseña" style="-fx-font-size: 12px;" visible="false" />
+               </children>
+            </VBox>
+
+            <!-- OPCIONES ADICIONALES (CHECKBOX Y OLVIDÓ CONTRASEÑA) -->
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <CheckBox fx:id="chkMostrarClave" mnemonicParsing="false" onAction="#toggleMostrarClave" text="Mostrar contraseña" textFill="#555555">
+                     <font>
+                        <Font size="11.5" />
+                     </font>
+                  </CheckBox>
+                  <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Hyperlink fx:id="linkOlvidoClave" onAction="#olvidoContrasena" text="¿Olvidaste tu clave?" textFill="#002b66">
+                           <font>
+                              <Font size="11.5" />
+                           </font>
+                        </Hyperlink>
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+
+            <!-- BOTÓN INGRESAR -->
+            <Button fx:id="btnIngresar" defaultButton="true" maxWidth="1.7976931348623157E308" onAction="#ingresar" prefHeight="40.0" style="-fx-background-color: #002b66; -fx-text-fill: white; -fx-cursor: hand; -fx-background-radius: 6;" text="INGRESAR">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+
+            <!-- LABEL MENSAJES DE ERROR -->
+            <Label fx:id="lblMensaje" minHeight="18.0" textFill="RED" wrapText="true" />
+         </children>
+      </VBox>
+   </center>
+
+   <!-- FOOTER: TARJETAS INFORMATIVAS (FECHA/HORA Y DÓLAR) -->
+   <bottom>
+      <HBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #f4f4f4; -fx-border-color: #dddddd; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
+         </padding>
+         <children>
+            
+            <!-- TARJETA 1: FECHA Y HORA -->
+            <HBox alignment="CENTER" spacing="8.0" style="-fx-background-color: white; -fx-padding: 6 12; -fx-background-radius: 6; -fx-border-color: #cccccc; -fx-border-radius: 6;">
+               <children>
+                  <Label text="📅" />
+                  <VBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Fecha y Hora" textFill="#777777">
+                           <font>
+                              <Font size="10.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="lblFechaHora" text="--/--/---- --:--" textFill="#222222">
+                           <font>
+                              <Font name="System Bold" size="11.5" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- TARJETA 2: TASA DEL DÓLAR -->
+            <HBox alignment="CENTER" spacing="8.0" style="-fx-background-color: white; -fx-padding: 6 12; -fx-background-radius: 6; -fx-border-color: #cccccc; -fx-border-radius: 6;">
+               <children>
+                  <Label text="💵" />
+                  <VBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Tasa BCV" textFill="#777777">
+                           <font>
+                              <Font size="10.0" />
+                           </font>
+                        </Label>
+                        <Label fx:id="lblTasaDolar" text="Bs. --,--" textFill="#006600">
+                           <font>
+                              <Font name="System Bold" size="11.5" />
+                           </font>
+                        </Label>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

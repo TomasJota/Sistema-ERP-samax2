@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="480.0" prefWidth="800.0" stylesheets="@../estilos/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.samax2.controlador.ReportesControlador">
+   
+   <!-- HEADER -->
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="42.0" styleClass="top-bar" BorderPane.alignment="CENTER">
+         <children>
+            <Label styleClass="top-bar-title" text="SAMAX" />
+            <Label styleClass="top-bar-sub" text=" ERP  |  Gestión y Envío de Reportes por Correo" />
+            
+            <Region HBox.hgrow="ALWAYS" />
+            
+            <Label fx:id="lblUsuario" styleClass="top-bar-info" text="Usuario: --" />
+            <Region prefWidth="15.0" />
+            <Label fx:id="lblFechaHora" style="-fx-text-fill: #B0BEC5; -fx-font-size: 11px;" text="--/--/---- --:--" />
+         </children>
+      </HBox>
+   </top>
+
+   <!-- CUERPO DIVIDIDO EN 2 COLUMNAS -->
+   <center>
+      <VBox spacing="8.0" style="-fx-padding: 10;" BorderPane.alignment="CENTER">
+         <children>
+            
+            <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #002B66;" text="📧   Redacción y Despacho de Informes Gerenciales" />
+
+            <HBox spacing="10.0" VBox.vgrow="ALWAYS">
+               <children>
+                  
+                  <!-- COLUMNA IZQUIERDA: DATOS DE ENVÍO Y ADJUNTOS -->
+                  <VBox prefWidth="300.0" spacing="8.0" styleClass="card">
+                     <children>
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #333333;" text="Correo Electrónico Destino:" />
+                              <TextField fx:id="txtEmail" prefHeight="26.0" promptText="gerencia@santimaxmarket.com" />
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #333333;" text="Asunto del Mensaje:" />
+                              <TextField fx:id="txtAsunto" prefHeight="26.0" promptText="Ej: Cierre Diario e Inventario" />
+                           </children>
+                        </VBox>
+
+                        <VBox spacing="4.0" style="-fx-background-color: #F8FAFC; -fx-padding: 6; -fx-background-radius: 4; -fx-border-color: #E2E8F0; -fx-border-radius: 4;">
+                           <children>
+                              <Label style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #002B66;" text="📎 Archivo Adjunto (Reporte .xlsx / documento):" />
+                              <HBox alignment="CENTER_LEFT" spacing="6.0">
+                                 <children>
+                                    <Button fx:id="btnAdjuntar" onAction="#adjuntarArchivo" prefHeight="26.0" styleClass="btn-secondary" text="📁 Adjuntar Archivo..." />
+                                    <Button fx:id="btnQuitarAdjunto" onAction="#quitarAdjunto" prefHeight="26.0" styleClass="btn-danger" text="❌" visible="false" />
+                                 </children>
+                              </HBox>
+                              <Label fx:id="lblArchivoAdjunto" style="-fx-font-style: italic; -fx-text-fill: #666666; -fx-font-size: 10px;" text="Ningún archivo seleccionado" wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <Region VBox.vgrow="ALWAYS" />
+
+                        <Label fx:id="lblEstadoEnvio" style="-fx-font-weight: bold; -fx-font-size: 11px;" textFill="#2E7D32" wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <!-- COLUMNA DERECHA: CUERPO DEL CORREO -->
+                  <VBox spacing="6.0" styleClass="card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #333333;" text="Contenido y Observaciones Administrativas:" />
+                        <TextArea fx:id="txtContenido" promptText="Escriba aquí los detalles del informe, observaciones de stock, cuadre de caja o notas para la administración..." wrapText="true" VBox.vgrow="ALWAYS" />
+                        
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-padding: 4 0 0 0;">
+                           <children>
+                              <Label fx:id="lblFirmaRemitente" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #546E7A;" text="🔒 Enviado por: --" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Button fx:id="btnEnviar" onAction="#enviarCorreo" prefHeight="30.0" prefWidth="140.0" styleClass="btn-primary" text="📨  Enviar Reporte" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+               </children>
+            </HBox>
+
+            <!-- FOOTER CON BOTÓN REGRESAR -->
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Button fx:id="btnRegresar" onAction="#regresar" prefHeight="28.0" styleClass="btn-neutral" text="⬅️  Regresar (F12)" />
+               </children>
+            </HBox>
+
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

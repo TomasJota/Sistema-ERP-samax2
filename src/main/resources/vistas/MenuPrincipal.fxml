@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="480.0" prefWidth="800.0" stylesheets="@../estilos/estilos.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.samax2.controlador.MenuPrincipalControlador">
+   
+   <!-- BARRA SUPERIOR (HEADER) -->
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="42.0" style="-fx-background-color: #002B66; -fx-padding: 0 15;" BorderPane.alignment="CENTER">
+         <children>
+            <Label style="-fx-text-fill: #FFD700; -fx-font-size: 17px; -fx-font-weight: bold;" text="SAMAX" />
+            <Label style="-fx-text-fill: #FFFFFF; -fx-font-size: 12px; -fx-font-style: italic;" text=" ERP" />
+            
+            <Region HBox.hgrow="ALWAYS" />
+            
+            <Label fx:id="lblUsuarioRol" style="-fx-text-fill: #FFFFFF; -fx-font-size: 11px; -fx-font-weight: bold;" text="Usuario: Cargando..." />
+            
+            <Region prefWidth="15.0" />
+            
+            <Label fx:id="lblFechaHora" style="-fx-text-fill: #B0BEC5; -fx-font-size: 11px;" text="dd/MM/yyyy HH:mm:ss" />
+         </children>
+      </HBox>
+   </top>
+
+   <!-- BARRA LATERAL (SIDEBAR) -->
+   <left>
+      <VBox prefWidth="175.0" spacing="5.0" style="-fx-background-color: #0A192F; -fx-padding: 10 6;" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="btnInventario" maxWidth="1.7976931348623157E308" onAction="#abrirInventario" prefHeight="34.0" style="-fx-background-color: #112240; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 11px; -fx-alignment: CENTER-LEFT; -fx-padding: 0 10; -fx-cursor: hand; -fx-background-radius: 4;" text="📦   Inventario (F6)" />
+            <Button fx:id="btnVentas" maxWidth="1.7976931348623157E308" onAction="#abrirVentas" prefHeight="34.0" style="-fx-background-color: #112240; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 11px; -fx-alignment: CENTER-LEFT; -fx-padding: 0 10; -fx-cursor: hand; -fx-background-radius: 4;" text="🛒   Punto Venta (F7)" />
+            <Button fx:id="btnHistorialVentas" maxWidth="1.7976931348623157E308" onAction="#abrirHistorialVentas" prefHeight="34.0" style="-fx-background-color: #112240; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 11px; -fx-alignment: CENTER-LEFT; -fx-padding: 0 10; -fx-cursor: hand; -fx-background-radius: 4;" text="📑   Historial Ventas" />
+            <Button fx:id="btnReportes" maxWidth="1.7976931348623157E308" onAction="#abrirReportes" prefHeight="34.0" style="-fx-background-color: #112240; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 11px; -fx-alignment: CENTER-LEFT; -fx-padding: 0 10; -fx-cursor: hand; -fx-background-radius: 4;" text="📊   Reportes (F8)" />
+            <Button fx:id="btnProveedores" maxWidth="1.7976931348623157E308" onAction="#abrirProveedores" prefHeight="34.0" style="-fx-background-color: #112240; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 11px; -fx-alignment: CENTER-LEFT; -fx-padding: 0 10; -fx-cursor: hand; -fx-background-radius: 4;" text="🔀   Proveedores (F9)" />
+            <Button fx:id="btnUsuarios" maxWidth="1.7976931348623157E308" onAction="#abrirUsuarios" prefHeight="34.0" style="-fx-background-color: #112240; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 11px; -fx-alignment: CENTER-LEFT; -fx-padding: 0 10; -fx-cursor: hand; -fx-background-radius: 4;" text="👤   Usuarios (F10)" />
+            <Button fx:id="btnGanancias" maxWidth="1.7976931348623157E308" onAction="#abrirGanancias" prefHeight="34.0" style="-fx-background-color: #112240; -fx-text-fill: #FFD700; -fx-font-weight: bold; -fx-font-size: 11px; -fx-alignment: CENTER-LEFT; -fx-padding: 0 10; -fx-cursor: hand; -fx-background-radius: 4;" text="📈   Ganancias (F11)" />
+            
+            <Region VBox.vgrow="ALWAYS" />
+            
+            <Button fx:id="btnSalir" maxWidth="1.7976931348623157E308" onAction="#cerrarSesion" prefHeight="34.0" style="-fx-background-color: #C62828; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 11px; -fx-cursor: hand; -fx-background-radius: 4;" text="🚪   Salir (F12)" />
+         </children>
+      </VBox>
+   </left>
+
+   <!-- CONTENIDO CENTRAL (DASHBOARD) -->
+   <center>
+      <VBox spacing="8.0" style="-fx-background-color: #F4F6F9; -fx-padding: 12;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <Label fx:id="lblBienvenida" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #002B66;" text="Bienvenido: Cargando..." />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnRefrescar" onAction="#refrescarDashboard" prefHeight="28.0" styleClass="btn-neutral" style="-fx-font-size: 10px;" text="🔄 Refrescar (F5)" />
+               </children>
+            </HBox>
+
+            <!-- INDICADORES DIARIOS (DASHBOARD CARDS) -->
+            <VBox spacing="6.0">
+               <children>
+                  <!-- Ventas del día -->
+                  <HBox alignment="CENTER_LEFT" prefHeight="44.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 5; -fx-padding: 6 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 3, 0, 0, 1);">
+                     <children>
+                        <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #333333;" text="🛒   Ventas del día:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblVentasDia" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #002B66;" text="000" />
+                     </children>
+                  </HBox>
+
+                  <!-- Stock -->
+                  <HBox fx:id="hboxBajosStock" alignment="CENTER_LEFT" onMouseClicked="#verProductosBajosStock" prefHeight="44.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 5; -fx-padding: 6 12; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 3, 0, 0, 1);">
+                     <children>
+                        <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #333333;" text="⚠️   Productos bajos en stock:" />
+                        <Label style="-fx-font-size: 10px; -fx-text-fill: #78909C; -fx-padding: 0 0 0 8;" text="(clic para ver lista)" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblBajosStock" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #C62828;" text="0" />
+                     </children>
+                  </HBox>
+
+                  <!-- Vencimientos -->
+                  <HBox fx:id="hboxProximosVencer" alignment="CENTER_LEFT" onMouseClicked="#verProductosProximosVencer" prefHeight="44.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 5; -fx-padding: 6 12; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 3, 0, 0, 1);">
+                     <children>
+                        <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #333333;" text="⏳   Próximos a vencer:" />
+                        <Label style="-fx-font-size: 10px; -fx-text-fill: #78909C; -fx-padding: 0 0 0 8;" text="(clic para ver lista)" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblProximosVencer" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #C62828;" text="0" />
+                     </children>
+                  </HBox>
+
+                  <!-- Pagos pendientes a proveedores (7 días) -->
+                  <HBox fx:id="hboxPagosProveedores" alignment="CENTER_LEFT" onMouseClicked="#abrirProveedores" prefHeight="44.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 5; -fx-padding: 6 12; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 3, 0, 0, 1);">
+                     <children>
+                        <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #333333;" text="💳   Pagos a proveedores (próximos 7 días):" />
+                        <Label style="-fx-font-size: 10px; -fx-text-fill: #78909C; -fx-padding: 0 0 0 8;" text="(clic para gestionar)" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblPagosProveedores" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2E7D32;" text="0" />
+                     </children>
+                  </HBox>
+
+                  <!-- Tasa BCV -->
+                  <HBox alignment="CENTER_LEFT" prefHeight="44.0" style="-fx-background-color: #FFFFFF; -fx-background-radius: 5; -fx-padding: 6 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 3, 0, 0, 1);">
+                     <children>
+                        <Label style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #333333;" text="🔄   Tasa del dólar (BCV):" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblTasaDolar" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2E7D32;" text="Cargando..." />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- BOTONES DE CARGA RÁPIDA INFERIORES -->
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <Button fx:id="btnInfo" onAction="#abrirInfo" prefHeight="32.0" prefWidth="36.0" styleClass="btn-neutral" style="-fx-font-size: 13px; -fx-font-weight: bold;" text="ℹ️" />
+                  <Button fx:id="btnActualizarTasa" onAction="#actualizarTasaManual" prefHeight="32.0" style="-fx-background-color: #FFD700; -fx-text-fill: #002B66; -fx-font-weight: bold; -fx-font-size: 10px; -fx-cursor: hand; -fx-background-radius: 4;" text="🔄 Tasa Manual (F4)" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnRegistrarProductoRapido" onAction="#abrirRegistrarProductoRapido" prefHeight="32.0" styleClass="btn-warning" style="-fx-font-size: 10px;" text="📦 Registrar Producto (F2)" />
+                  <Button fx:id="btnNuevaVenta" onAction="#abrirVentas" prefHeight="32.0" style="-fx-background-color: #2E7D32; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 10px; -fx-cursor: hand; -fx-background-radius: 4;" text="🛒 Registrar Venta (F7)" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

@@ -1,0 +1,206 @@
+/* ==========================================
+   ESTILOS GENERALES SAMAX ERP 2.0 (COMPACTO)
+   Optimizado para pantallas POS y portátiles
+   ========================================== */
+
+.root {
+    -fx-font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    -fx-background-color: #F4F6F9;
+}
+
+/* Encabezados y barras superiores */
+.top-bar {
+    -fx-background-color: #002B66;
+    -fx-padding: 0 15;
+}
+
+.top-bar-title {
+    -fx-text-fill: #FFD700;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.top-bar-sub {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+}
+
+.top-bar-info {
+    -fx-text-fill: #ECEFF1;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+/* Tarjetas (Cards) */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 6;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 6;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.03), 4, 0, 0, 1);
+}
+
+/* Botones Principales */
+.btn-primary {
+    -fx-background-color: #002B66;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 5 10;
+}
+.btn-primary:hover {
+    -fx-background-color: #003d8f;
+}
+
+.btn-secondary {
+    -fx-background-color: #112240;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 5 10;
+}
+.btn-secondary:hover {
+    -fx-background-color: #1c3664;
+}
+
+.btn-success {
+    -fx-background-color: #2E7D32;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 5 10;
+}
+.btn-success:hover {
+    -fx-background-color: #388E3C;
+}
+
+.btn-warning {
+    -fx-background-color: #FFB300;
+    -fx-text-fill: #002B66;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 5 10;
+}
+.btn-warning:hover {
+    -fx-background-color: #FFA000;
+}
+
+.btn-danger {
+    -fx-background-color: #C62828;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 5 10;
+}
+.btn-danger:hover {
+    -fx-background-color: #D32F2F;
+}
+
+.btn-neutral {
+    -fx-background-color: #ECEFF1;
+    -fx-text-fill: #37474F;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 5 10;
+}
+.btn-neutral:hover {
+    -fx-background-color: #CFD8DC;
+}
+
+/* Campos de entrada */
+.text-field, .password-field, .combo-box, .date-picker {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CFD8DC;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 4 8;
+    -fx-font-size: 11px;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #002B66;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 43, 102, 0.15), 3, 0, 0, 0);
+}
+
+/* Tablas Compactas */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #002B66;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 28px;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.table-row-cell {
+    -fx-cell-size: 26px;
+    -fx-border-color: transparent transparent #F1F5F9 transparent;
+    -fx-font-size: 11px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #FAFAFA;
+}
+
+.table-row-cell:even {
+    -fx-background-color: #FFFFFF;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #EBF3FC;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #002B66;
+}
+
+.table-row-cell:selected .label {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Badges */
+.badge-danger {
+    -fx-background-color: #FFEBEE;
+    -fx-text-fill: #C62828;
+    -fx-font-weight: bold;
+    -fx-padding: 2 6;
+    -fx-background-radius: 10;
+    -fx-font-size: 10px;
+}
+
+.badge-success {
+    -fx-background-color: #E8F5E9;
+    -fx-text-fill: #2E7D32;
+    -fx-font-weight: bold;
+    -fx-padding: 2 6;
+    -fx-background-radius: 10;
+    -fx-font-size: 10px;
+}

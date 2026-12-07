@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <persistence-unit name="SamaxPU" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+        
+        <!-- Mapeo de Entidades -->
+        <class>com.samax2.modelo.Rol</class>
+        <class>com.samax2.modelo.Usuario</class>
+        <class>com.samax2.modelo.TasaDolar</class>
+        <class>com.samax2.modelo.MetodoPago</class>
+        <class>com.samax2.modelo.Proveedor</class>
+        <class>com.samax2.modelo.PagoPendienteProveedor</class>
+        <class>com.samax2.modelo.Producto</class>
+        <class>com.samax2.modelo.Venta</class>
+        <class>com.samax2.modelo.VentaPago</class>
+        <class>com.samax2.modelo.VentaDetalle</class>
+        
+        <properties>
+            <!-- Conexión a la base de datos SQLite -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:datos/samax.db"/>
+            <property name="jakarta.persistence.jdbc.user" value=""/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- Dialecto e integración con Hibernate -->
+            <property name="hibernate.dialect" value="org.hibernate.community.dialect.SQLiteDialect"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+            <property name="hibernate.show_sql" value="false"/>
+            <property name="hibernate.format_sql" value="false"/>
+        </properties>
+    </persistence-unit>
+</persistence>
+
